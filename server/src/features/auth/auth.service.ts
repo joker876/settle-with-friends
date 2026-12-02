@@ -11,7 +11,7 @@ export class AuthService {
   constructor(@InjectRepository(User) private readonly userRepository: Repository<User>) {}
 
   async validateUser(details: UserDetails) {
-    const user = await this.userRepository.findOneBy({ email: details.email });
+    const user = await this.userRepository.findOneBy({ googleId: details.googleId });
     if (user) return user;
 
     if (process.env.CAN_CREATE_NEW_ACCOUNTS !== '1') {

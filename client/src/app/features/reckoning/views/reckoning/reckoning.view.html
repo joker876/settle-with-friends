@@ -105,7 +105,7 @@
         </app-summary-card>
       </ard-grid>
       <ard-grid size="1">
-        @if (summary?.balance !== undefined) {
+        @if (summary !== undefined) {
         <app-summary-card
           heading="Bilans"
           i18n-heading="@@reckoning.summary.balance.heading"
@@ -117,20 +117,20 @@
           </ng-container>
           <ng-container ngProjectAs="value">
             <app-balance
-              [balance]="summary?.balance"
+              [balance]="summary.balance"
               [currency]="mainCurrency"
-              [coloringType]="summary?.balance < 0 ? 'negative' : 'positive'"
+              [coloringType]="summary.balance < 0 ? 'negative' : 'positive'"
               explicitSign
             />
           </ng-container>
           <ng-container ngProjectAs="subtext">
-            @if (summary?.balance < 0) {
+            @if (summary !== undefined) { @if (summary.balance < 0) {
             <span i18n="@@reckoning.summary.balance.subtext-when-negative">Tyle musisz zwrócić</span>
-            } @else if (summary?.balance > 0) {
+            } @else if (summary.balance > 0) {
             <span i18n="@@reckoning.summary.balance.subtext-when-positive">Tyle dostaniesz zwrotu</span>
             } @else {
             <span i18n="@@reckoning.summary.balance.subtext-when-zero">Jesteś na zero</span>
-            }
+            } }
           </ng-container>
         </app-summary-card>
         } @else {

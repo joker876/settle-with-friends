@@ -15,6 +15,7 @@ export class InitialSchema1763424000000 implements MigrationInterface {
 
     await queryRunner.query(`CREATE TABLE \`users\` (
       \`id\` int NOT NULL AUTO_INCREMENT,
+      \`googleId\` varchar(255) NOT NULL,
       \`email\` varchar(255) NOT NULL,
       \`displayName\` varchar(255) NOT NULL,
       \`photo\` text NULL,
@@ -22,6 +23,7 @@ export class InitialSchema1763424000000 implements MigrationInterface {
       \`deletedAt\` datetime(6) NULL,
       PRIMARY KEY (\`id\`)
     ) ENGINE=InnoDB`);
+    await queryRunner.query(`CREATE INDEX \`IDX_users_googleId\` ON \`users\` (\`googleId\`)`);
     await queryRunner.query(`CREATE INDEX \`IDX_users_email\` ON \`users\` (\`email\`)`);
 
     await queryRunner.query(`CREATE TABLE \`reckonings\` (

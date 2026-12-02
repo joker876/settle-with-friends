@@ -9,6 +9,10 @@ export class User implements IUser {
 
   @Index()
   @Column()
+  googleId: string;
+
+  @Index()
+  @Column()
   email: string;
 
   @Column()
